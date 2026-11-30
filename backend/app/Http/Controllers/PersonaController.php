@@ -64,6 +64,7 @@ class PersonaController extends Controller
     }
 
     public function destroy(int $id)
+    
     {
         $persona = Persona::findOrFail($id);
         $persona->delete();
