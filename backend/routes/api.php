@@ -20,6 +20,7 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])
         Route::post('/personas', [PersonaController::class, 'store']);
         Route::put('/personas/{id}', [PersonaController::class, 'update'])
             ->whereNumber('id');
+            
         Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
             ->whereNumber('id');
     });
