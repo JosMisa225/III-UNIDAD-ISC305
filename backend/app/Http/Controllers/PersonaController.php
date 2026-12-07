@@ -11,6 +11,14 @@ class PersonaController extends Controller
         return response()->json($personas, 200);
     }
 
+    public function perfil(int $id)
+    {
+        $persona = \App\Models\Persona::findOrFail($id);
+        $perfil = $persona->perfil; // Perfil o null
+        $direccion = $persona->perfil?->direccion;
+        $dueno = $perfil?->persona;
+    }
+
     public function show(int $id)
     {
         $persona = Persona::findOrFail($id);
@@ -64,7 +72,6 @@ class PersonaController extends Controller
     }
 
     public function destroy(int $id)
-    
     {
         $persona = Persona::findOrFail($id);
         $persona->delete();
